@@ -1,0 +1,19 @@
+# This config tells Spring Security that this application is a Resource Server (it serves APIs)
+# And expects incoming requests to contain JWTs issued by Keycloak.
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/Keycloak_Practice
+          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+#          Together, these tell Spring Security where to fetch the signing keys and how to validate the JWT.
+server:
+  port: 8081
+#   Spring Boot will run application on port 8081 bcz Keycloak server is running on 8080
+
+jwt:
+  auth:
+    converter:
+      resource-id: rest-api    #  Keycloak client id
+      principle-attribute: preferred_username   #  which claim should be used as the authentication principal
